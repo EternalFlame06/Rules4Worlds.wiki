@@ -11,3 +11,7 @@ Designed for server-side fabric mod developers, the Rules4Worlds library simplif
 - Setting types
 - Config file
 - Custom Settings
+
+# Note
+This mod is still in early development. You may encounter bugs. Please be aware that the features and code are subject to change.
+Also if you find any bugs or you can think of any improvements concerning the code, the documentation or the features, feel free to share them with me through the repositorie's issue tracker.
