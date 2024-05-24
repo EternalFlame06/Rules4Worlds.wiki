@@ -1,6 +1,7 @@
 # Using the ConfigManager class
 
 ## Code Example
+First we will create our first ConfigManager instance in a main entrypoint of the mod:
 ```
 public class ExampleMod implements ModInitializer {  
     public static final String MOD_ID = "example_mod";  
@@ -12,7 +13,6 @@ public class ExampleMod implements ModInitializer {
     }  
 }
 ```
-Here we are creating an instance of the ConfigManager.
 
 There are multiple constructors available:
 1. `(String modID)`:
