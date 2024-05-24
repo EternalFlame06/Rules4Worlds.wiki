@@ -1,6 +1,6 @@
 # Using the ConfigManager class
 
-1. Add a ConfigManager instance
+## Code Example
 ```
 public class ExampleMod implements ModInitializer {  
     public static final String MOD_ID = "example_mod";  
@@ -12,10 +12,15 @@ public class ExampleMod implements ModInitializer {
     }  
 }
 ```
-> Including this in your own mod does not add any configuration options on its own, but it serves as the foundation for your entire config. \
-> Always ensure that you initialize the `ConfigManager`. Not initializing the  `ConfigManager` could be the reason why your configuration is not working properly.
+There are multiple constructors available:
+- (String modID):
+ 
 
-**Important:** Only call the initialize() method during the initialization of the mod \
-**Note:** There is no need to save the instance to a variable.
+## Notes
+- There is no need to save the instance to a variable.
+- Including this in your own mod does not add any configuration options on its own, but it serves as the foundation for your entire config. \
+- Always ensure that you initialize the `ConfigManager`. Not initializing the  `ConfigManager` could be the reason why your configuration is not working properly.
+
+- **Important:** Only call the initialize() method during the initialization of the mod \
 
 Continue with [[]]
