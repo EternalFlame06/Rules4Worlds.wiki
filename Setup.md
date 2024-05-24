@@ -1,8 +1,27 @@
 # Getting Started
-To follow these steps you need a project
+To follow these steps you need a fabric project already setup
 
 1. Create a folder called "libs" in the projects root directory
-2. Download the rules4worlds-fabric-{mod_version}.jar and move it to the "libs" folder
+2. Download the rules4worlds-fabric-mc{minecraft_version}-{mod_version}.jar and move it to the "libs" folder (replace the curly braces accordingly)
+3. Add to build.gradle file:
+```
+repositories {
+	flatDir {
+		dirs 'libs'
+	}
+	
+	[...]
+}
+```
 
-In your build.gradle file:
-3. 
+and
+
+```
+dependencies {  
+    modImplementation "com.etfl.rules4worlds:rules4worlds-fabric-mc{minecraft_version}:{mod_version}"
+    
+	[...]
+}
+```
+
+4. Reload gradle
