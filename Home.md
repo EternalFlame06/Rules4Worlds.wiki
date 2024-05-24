@@ -6,11 +6,11 @@ Designed for server-side fabric mod developers, the `Rules4Worlds` library simpl
 
 # Table of contents
 - [[Setup]]
-- Your first config
-- Categories
-- Setting types
-- Config file
-- Custom Settings
+- [[Your first config]]
+- [[Categories]]
+- [[Setting types]]
+- [[Config file]]
+- [[Custom Settings]]
 
 # Note
 This mod is still in early development. You may encounter bugs. Please be aware that the features and code are subject to change.
