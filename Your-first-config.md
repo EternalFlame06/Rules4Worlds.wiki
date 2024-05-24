@@ -46,12 +46,12 @@ public class ExampleMod implements ModInitializer {
 	       .initialize();  
     }
     
-	private final static IntConfigSetting intSetting = new IntConfigSetting(  
+    private final static IntConfigSetting intSetting = new IntConfigSetting(  
         "intSetting",  
         IntegerArgumentType.integer(0, 10),  
         0,  
         value -> value >= 0 && value <= 10 
-	);
+    );
 }
 ```
 
