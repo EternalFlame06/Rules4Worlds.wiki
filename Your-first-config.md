@@ -27,7 +27,7 @@ There are multiple constructors available:
 And then calling the initialize method.
 ## Notes
 - There is no need to save the instance to a variable.
-- Including this in your own mod does not add any configuration options on its own, but it serves as the foundation for your entire config. \
+- Including this in your own mod does not add any configuration options on its own, but it serves as the foundation for your entire config.
 - Always ensure that you initialize the `ConfigManager`. Not initializing the  `ConfigManager` could be the reason why your configuration is not working properly.
 
 - **Important:** Only call the initialize() method during the initialization of the mod \
