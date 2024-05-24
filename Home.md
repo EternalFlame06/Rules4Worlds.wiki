@@ -9,4 +9,5 @@ Designed for server-side mod developers, the Rules4Worlds library simplifies the
 - Your first config
 - Categories
 - Setting types
+- Config file
 - Custom Settings
