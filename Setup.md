@@ -25,3 +25,5 @@ dependencies {
 ```
 
 4. Reload gradle
+
+Now you should be able to access the classes provided by the library. If that is not the case please ensure you are using the right version of the mod and the right minecraft version.
