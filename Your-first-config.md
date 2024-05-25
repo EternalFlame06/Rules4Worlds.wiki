@@ -33,11 +33,10 @@ And then calling the initialize method.
 - **Important:** Only call the initialize() method during the initialization of the mod
 
 # Adding a setting
-## Code Example
-```
+Below is an example of how to create and use a static `IntConfigSetting` in your code. I’ve broken down the process into steps for better understanding:
+``` Java
 public class ExampleMod implements ModInitializer {  
     public static final String MOD_ID = "example_mod";  
-    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);  
   
     @Override  
     public void onInitialize() {  
@@ -55,22 +54,43 @@ public class ExampleMod implements ModInitializer {
 }
 ```
 
-- Below the onInitialize() method we are creating a static IntConfigSetting
-- The constructor takes in multiple parameters:
-	1. The name of the setting
-	2. The argument type to use for the command (any Argument type where the generic type is an Integer))
-	3. The default value
-	4. Optional: Predicate as a validator (used when loading the value from a config file, should match the min and max of the argument type)
-- These parameters are the same for all built-in setting types , except for the boolean setting (misses the validator) \
-  and the enum setting type (only has the name and default value)
-- After you created the Setting, you need to add it to the ConfigManager
-- You can simply use method chaining like I did in the example
+1. **Creating the Setting:**
+    - In your code, locate the `onInitialize()` method.
+    - Below this method, create a static `IntConfigSetting` using the following constructor parameters:
+        - **Setting Name**: Choose a descriptive name for your setting (e.g., “MaxPlayersSetting”).
+        - **Argument Type**: Specify an argument type that accepts integer values (e.g., any Argument type where the generic type is an `Integer`).
+        - **Default Value**: Set the default value for your setting (e.g., 10).
+        - **Optional Validator (Predicate)**: If needed, you can add a validator (predicate) to ensure that the loaded value from a config file falls within a specific range (e.g., between 1 and 100).
 
-Now simply start your mod and try it. 
-You can access the config using the command you specified: 
-- /base_command settingName to get the value
-- /base_command settingName {value} to set the value
-  
-Please ensure that you have operator permissions to set the value
+2. **Common Parameters for Built-in Setting Types:**
+    - The parameters mentioned above (name, argument type, default value, and optional validator) apply to all built-in setting types except for:
+        - **Boolean Setting**: Boolean settings do not require a validator.
+        - **Enum Setting Type**: Enum settings only need the name and default value.
+
+3. **Adding the Setting to ConfigManager:**
+    - After creating the setting, add it to the `ConfigManager`. You can use method chaining to make this process concise.
+
+4. **Accessing the Config Value:**
+	1. **in-game:**
+		- In your mod, start the game and test the configuration.
+	    - Use the specified command to access the config value:
+	        - To get the value: `/base_command settingName`
+	        - To set the value: `/base_command settingName {value}`
+	    - Ensure that you have operator permissions to modify the value.
+	2. **in-code:**
+		- Create a getter method:
+		``` Java
+			[...]
+			public static int getIntSettingValue() {
+				return intSetting.get();
+			}
+		```
+		- We’ve added a `getIntSettingValue()` method, which is marked as `static`.
+		- Since the setting itself is also `static`, you can access this method without creating an instance of the class.
+		- The method returns the current value of the `intSetting`.
+		- Make sure to choose a descriptive name for the method so that it’s clear which setting’s value it returns.
+		- All built-in setting types provide the `get()` method to retrieve the current value (might not be the case, for more complex setting types)
+5. **Additional Notes:**
+    - The setting is declared as `final` because it shouldn’t be overwritten.
 
 Continue with [[Categories]]
