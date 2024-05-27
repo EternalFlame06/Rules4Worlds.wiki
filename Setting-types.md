@@ -7,7 +7,7 @@
 - `get()` method to retrieve the value
 - other public method shouldn't be used, they are for the library only
 ## Example
-```
+``` Java
 private static final IntConfigSetting intSetting = new IntConfigSetting(
         "intSetting",
         IntegerArgumentType.integer(-1),
@@ -24,7 +24,7 @@ private static final IntConfigSetting intSetting = new IntConfigSetting(
 - `get()` method to retrieve the value
 - other public method shouldn't be used, they are for the library only
 ## Example
-```
+``` Java
 private static final LongConfigSetting longSetting = new LongConfigSetting(
         "longSetting",
         LongArgumentType.longArg(10),
@@ -42,7 +42,7 @@ private static final LongConfigSetting longSetting = new LongConfigSetting(
 - `get()` method to retrieve the value
 - other public method shouldn't be used, they are for the library only
 ## Example
-```
+``` Java
 private static final DoubleConfigSetting doubleSetting = new DoubleConfigSetting(
         "doubleSetting",
         DoubleArgumentType.doubleArg(10, 20),
@@ -59,7 +59,7 @@ private static final DoubleConfigSetting doubleSetting = new DoubleConfigSetting
 - `get()` method to retrieve the value
 - other public method shouldn't be used, they are for the library only
 ## Example
-```
+``` Java
 private static final FloatConfigSetting floatSetting = new FloatConfigSetting(
         "floatSetting",
         FloatArgumentType.floatArg(0, 100),
@@ -75,7 +75,7 @@ private static final FloatConfigSetting floatSetting = new FloatConfigSetting(
 - `get()` method to retrieve the value
 - other public method shouldn't be used, they are for the library only
 ## Example
-```
+``` Java
 private static final BoolConfigSetting boolSetting = new BoolConfigSetting(
         "boolSetting",
         BoolArgumentType.bool(),
@@ -83,3 +83,60 @@ private static final BoolConfigSetting boolSetting = new BoolConfigSetting(
 );
 ```
 # EnumConfigSetting
+`EnumConfigSettings` are a little more complicated than other built-in `ConfigSettings`
+
+1. Create an `enum` class that implements the `EnumSettingType` with the class as the generic parameter
+2. Add the enum values
+3. Implement the methods from the `EnumSettingType`
+	1. toString method: should return the `String` representation of the enum value
+	2. fromString method: should return the `Enum` value from a `String`
+	- Both methods should be exact opposites from one another
+
+EnumConfigSetting:
+- Constructor:
+	- `generic paramter`: the `EnumSettingType` to use for the setting
+	- `String`: Name of the setting
+	- `EnumSettingType`: default value
+- `get()` method to retrieve the value
+- other public method shouldn't be used, they are for the library only
+
+## Example
+**EnumSettingType:**
+``` Java
+public enum ExampleSettingType implements EnumSettingType<ExampleSettingType> {
+	Value1("value1"),
+	Value2("value2"),
+	Value3("value3")
+	
+	private final String optionName;
+	
+	ExampleSettingType(String optionName) {
+		this.optionName = optionName;
+	}
+	
+	@Override
+	public String toString() {
+		return optionName;
+	}
+	
+	@Override
+	public ExampleSettingType fromString(String value) {
+		if (value == null) return null;
+		
+		return switch (value) {
+			case "value1" -> Value1;
+			case "value2" -> Value2;
+			case "value3" -> Value3;
+			default -> null;
+		}
+	}
+}
+```
+
+**EnumConfigSetting:**
+``` Java
+private static final EnumConfigSetting<ExampleSettingType> enumSetting = new EnumConfigSetting<>(
+        "enumSetting",
+        ExampleSettingType.Value2
+);
+```
