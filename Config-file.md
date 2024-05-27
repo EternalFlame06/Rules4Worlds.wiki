@@ -65,7 +65,8 @@ public class JsonConfigFactory implements ConfigFactory {
     public ConfigFileManager create(Function<Map<String, Object>, Boolean> configValidator) {  
         return new JsonConfigFileManager(configFileName, configValidator);  
     }  
-}```
+}
+```
 
 ## ConfigFileManager
 This interface also includes only one method
