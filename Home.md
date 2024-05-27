@@ -3,7 +3,7 @@ Discover how to harness the power of this library to create and implement your o
 
 > [!NOTE]
 > This mod is still in early development. You may encounter bugs.
-> Please be aware that the features and code are subject to change. \
+> Please be aware that the features and code are subject to change.
 > Also if you find any bugs or you can think of any improvements concerning the code, \
 > the documentation or the features, feel free to share them with me through the repository's issue tracker.
 
