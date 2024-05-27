@@ -1,3 +1,5 @@
+# Table of contents
+
 - [[Setup]]
 - [[Your first config]]
 - [[Categories]]
