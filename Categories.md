@@ -51,4 +51,6 @@ public class ExampleMod implements ModInitializer {
 ```
 - You simply add the category from our new class like you would added the `ConfigSetting` before
 
+
+# 
 Continue with [[Setting types]]
