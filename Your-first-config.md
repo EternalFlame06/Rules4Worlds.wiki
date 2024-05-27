@@ -93,4 +93,5 @@ public class ExampleMod implements ModInitializer {
 5. **Additional Notes:**
     - The setting is declared as `final` because it shouldn’t be overwritten.
 
+# 
 Continue with [[Categories]]
