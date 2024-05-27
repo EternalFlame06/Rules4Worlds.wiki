@@ -2,6 +2,7 @@
 Adding a config file is very easy. You just need to add a new parameter to your mod manager.
 ## Example
 For this we are modifying the example from the our first config.
+The config file will be created in the config directory of your game. You may already know the folder from other mods.
 
 ``` Java
 public class ExampleMod implements ModInitializer {  
@@ -135,3 +136,6 @@ public class JsonConfigFileManager implements ConfigFileManager {
     }  
 }
 ```
+
+# 
+Continue with [[Custom Settings]]
