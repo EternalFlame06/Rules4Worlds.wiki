@@ -140,3 +140,6 @@ private static final EnumConfigSetting<ExampleSettingType> enumSetting = new Enu
         ExampleSettingType.Value2
 );
 ```
+
+# 
+Continue with [[Config File]]
