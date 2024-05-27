@@ -30,7 +30,7 @@ public class ExampleMod implements ModInitializer {
 > You are entering the advanced section. Continue at your own risk ;)
 
 
-# Custom Factories and ConfigFileManagers
+# Custom Factories and Managers
 - You simply need to create two new class for each purpose
 - One of them must implement the `ConfigFactory` interface and the other the `ConfigFileManager` interface
 
