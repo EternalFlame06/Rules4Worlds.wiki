@@ -8,7 +8,7 @@ Discover how to harness the power of this library to create and implement your o
 > the documentation or the features, feel free to share them with me through the repository's issue tracker.
 
 # About
-Designed for server-side fabric mod developers, the `Rules4Worlds` library simplifies the process of adding world-specific gamerules. This mod provides you with range of built-in setting types (such as `IntConfigSetting` and `EnumConfigSetting`). Additionally, it seamlessly integrates any custom setting types you create, requiring no further modifications.
+Designed for server-side fabric mod developers, the `Rules4Worlds` library simplifies the process of adding world-specific gamerules. This mod provides you with range of built-in setting types (such as `IntConfigSetting` and `EnumConfigSetting`). Furthermore, it effortlessly incorporates any custom settings you design, eliminating the need for additional adjustments.
 
 # Table of contents
 - [[Setup]]
