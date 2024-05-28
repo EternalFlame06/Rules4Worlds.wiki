@@ -1,7 +1,7 @@
 # Using the ConfigManager class
 
 ## Code Example
-First we will create our first ConfigManager instance in a main entrypoint of the mod:
+First, we will create our first ConfigManager instance in a main entrypoint of the mod:
 ``` Java
 public class ExampleMod implements ModInitializer {  
     public static final String MOD_ID = "example_mod";  
@@ -16,15 +16,15 @@ public class ExampleMod implements ModInitializer {
 
 There are multiple constructors available:
 1. `(String modID)`:
-   - The provided string serves as the base command for the in-game config and \ 
-     as the file name where the gamerules of the world are saved.
+   - The provided `String` serves as the `baseCommand` for the in-game config and 
+     as the file name where the gamerules of each world are saved.
 
 2. `(String modID, String baseCommand)`:
    - The provided `modID` is used for the file name where the gamerules of the world are saved.
-   - `baseCommand` serves as the base command for the in-game config.
-3. +2, which will be explained later
+   - `baseCommand` serves as the base `baseCommand` for the in-game config.
+3. +2, will be explained later
 
-And then calling the initialize method.
+And then call the initialize method.
 ## Notes
 - There is no need to save the instance to a variable.
 - Including this in your own mod does not add any configuration options on its own, but it serves as the foundation for your entire config.
@@ -33,7 +33,7 @@ And then calling the initialize method.
 - **Important:** Only call the initialize() method during the initialization of the mod
 
 # Adding a setting
-Below is an example of how to create and use a static `IntConfigSetting` in your code. I’ve broken down the process into steps for better understanding:
+Below is an example of how to create and use a `IntConfigSetting` in your code. I’ve broken down the process into steps for better understanding:
 ``` Java
 public class ExampleMod implements ModInitializer {  
     public static final String MOD_ID = "example_mod";  
