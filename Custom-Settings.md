@@ -192,7 +192,7 @@ private int set(CommandContext<ServerCommandSource> context) {
 	
     boolean valueChanged = validator1.test(value) && validator2.test(value);  
   
-    if (valueChanged) { //Only if the values are within bounds should they be used as the new values
+    if (valueChanged) { //The values should only be overwritten, if they are within bounds
         this.value1 = value1;
         this.value2 = value2;
         markDirty.run(); //We are using the runnable to tell the ServerStateManager that there is something to save
@@ -207,7 +207,6 @@ private int set(CommandContext<ServerCommandSource> context) {
   
 private int reset(CommandContext<ServerCommandSource> context) {  
     fromMap(defaultSupplier.get()); //We are using the defaultSupplier to get the default map from our config file and using it to set the values to their default
-    //If there is no config file or if the value in the config file is faulty, it automatically uses the default
     
 	markDirty.run();
 	
@@ -222,4 +221,4 @@ private int reset(CommandContext<ServerCommandSource> context) {
 You’ve just learned how to create your own custom setting. In the example above, I’ve illustrated the process. 
 Keep in mind that there are various ways to implement new settings, but ultimately, it depends on your preferences and the specific goals you have in mind.
 
-If you have further questions, feel free to explore the source code or ask in the discussion channel of this repository. Happy coding!
+If you have further questions, feel free to explore the source code or ask in the [discussion channel](https://github.com/EternalFlame06/Rules4Worlds/discussions) of this repository. Happy coding!
