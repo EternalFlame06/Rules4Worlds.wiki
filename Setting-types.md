@@ -123,12 +123,13 @@ public enum ExampleSettingType implements EnumSettingType<ExampleSettingType> {
 	public ExampleSettingType fromString(String value) {
 		if (value == null) return null;
 		
-		return switch (value) {
-			case "value1" -> Value1;
-			case "value2" -> Value2;
-			case "value3" -> Value3;
-			default -> null;
-		}
+                for (ExampleSettingType exampleSettingType : values()) {
+                    if (!value.equals(exampleSettingType .optionName)) continue;
+
+                    return exampleSettingType;
+                }
+        
+                return null;
 	}
 }
 ```
