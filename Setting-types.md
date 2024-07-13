@@ -124,7 +124,7 @@ public enum ExampleSettingType implements EnumSettingType<ExampleSettingType> {
 		if (value == null) return null;
 		
                 for (ExampleSettingType exampleSettingType : values()) {
-                    if (!value.equals(exampleSettingType .optionName)) continue;
+                    if (!value.equals(exampleSettingType.optionName)) continue;
 
                     return exampleSettingType;
                 }
